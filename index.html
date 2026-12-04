@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechPulse Training Academy - Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="data.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">TechPulse Training Academy</div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="planner.html">Interactive Planner</a>
+        <a href="registration.html">Request Form</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="hero">
+        <h1>Accelerate Your Tech Career</h1>
+        <p>
+          Industry-standard training programs in Full-Stack Development, Data
+          Science, and Cyber Security.
+        </p>
+        <!-- Inline JavaScript event handler as required -->
+        <button
+          onclick="
+            alert(
+              'Welcome to TechPulse Training Academy! Plan your skills today.',
+            )
+          "
+        >
+          Explore Welcome Message
+        </button>
+      </div>
+
+      <div class="card-box">
+        <h2>About Our Application</h2>
+        <p>
+          The TechPulse Interactive Planner enables students and professionals
+          to browse certified skill tracks, customize batch enrollments,
+          evaluate multi-course discount bundles, and plan their training
+          budgets in real time.
+        </p>
+
+        <!-- Scripting requirement notice -->
+        <p
+          style="
+            margin-top: 15px;
+            background: #fff7ed;
+            padding: 12px;
+            border-left: 4px solid #ea580c;
+            font-size: 14px;
+          "
+        >
+          <strong>Notice:</strong> This web application relies on active
+          client-side JavaScript for dynamic cost calculation and quota
+          validation. If scripting is disabled in your browser, please contact
+          our admissions office at <em>admissions@techpulse.edu.pk</em>.
+        </p>
+      </div>
+
+      <!-- Dynamic Summary calculated from data.js via Embedded JavaScript -->
+      <div class="card-box">
+        <h2>Live Course Catalogue Summary</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Active Courses</h3>
+            <p id="totalRecords">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Lowest Course Fee</h3>
+            <p id="minPrice">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Highest Course Fee</h3>
+            <p id="maxPrice">-</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embedded JavaScript for summary calculations -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof COURSES_DATA !== "undefined" && COURSES_DATA.length > 0) {
+          let total = COURSES_DATA.length;
+          let prices = COURSES_DATA.map((c) => c.unitPrice);
+
+          let min = Math.min(...prices);
+          let max = Math.max(...prices);
+
+          document.getElementById("totalRecords").textContent = total;
+          document.getElementById("minPrice").textContent =
+            "PKR " + min.toLocaleString();
+          document.getElementById("maxPrice").textContent =
+            "PKR " + max.toLocaleString();
+        }
+      });
+    </script>
+  </body>
+</html>

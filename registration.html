@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Training Enrollment Request - TechPulse</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="registration.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">TechPulse Training Academy</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="planner.html">Interactive Planner</a>
+        <a href="registration.html" class="active">Request Form</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="card-box" style="max-width: 700px; margin: 0 auto">
+        <h2>Training Registration Request</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #64748b">
+          Fill out your details to submit a formal training inquiry. All fields
+          marked with * are validated via JavaScript.
+        </p>
+
+        <form id="regForm" novalidate>
+          <!-- Personal Details -->
+          <fieldset>
+            <legend>Personal Information</legend>
+
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input
+                type="text"
+                id="fullName"
+                placeholder="e.g. Saira Batool"
+              />
+              <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="student@example.com"
+              />
+              <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="age">Age (16 to 65) *</label>
+              <input type="number" id="age" placeholder="Age" />
+              <span class="error-msg" id="ageError"></span>
+            </div>
+          </fieldset>
+
+          <!-- Course & Scheduling Preferences -->
+          <fieldset>
+            <legend>Training Preferences</legend>
+
+            <div class="form-group">
+              <label for="prefDate"
+                >Preferred Start Date (Today or Future) *</label
+              >
+              <input type="date" id="prefDate" />
+              <span class="error-msg" id="dateError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="trackSelect">Select Training Track *</label>
+              <select id="trackSelect">
+                <option value="">-- Choose Track --</option>
+                <option value="Full-Stack Web Development">
+                  Full-Stack Web Development
+                </option>
+                <option value="Data Science & ML">Data Science & ML</option>
+                <option value="Ethical Hacking & Cyber Security">
+                  Ethical Hacking & Cyber Security
+                </option>
+              </select>
+              <span class="error-msg" id="trackError"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Mode of Training *</label>
+              <label
+                style="display: inline; margin-right: 15px; font-weight: normal"
+              >
+                <input type="radio" name="mode" value="Online" checked /> Online
+                (Remote)
+              </label>
+              <label style="display: inline; font-weight: normal">
+                <input type="radio" name="mode" value="On-Campus" /> On-Campus
+                Lab
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label>Batch Timing Slot (Select at least one) *</label>
+              <label
+                style="display: inline; margin-right: 12px; font-weight: normal"
+              >
+                <input type="checkbox" name="slot" value="Morning" /> Morning
+                (09:00 - 12:00)
+              </label>
+              <label
+                style="display: inline; margin-right: 12px; font-weight: normal"
+              >
+                <input type="checkbox" name="slot" value="Evening" /> Evening
+                (05:00 - 08:00)
+              </label>
+              <label style="display: inline; font-weight: normal">
+                <input type="checkbox" name="slot" value="Weekend" /> Weekend
+                Bootcamp
+              </label>
+              <span class="error-msg" id="slotError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="comments"
+                >Inquiry Comments (Max 200 characters)</label
+              >
+              <textarea
+                id="comments"
+                rows="3"
+                maxlength="200"
+                placeholder="Ask any questions..."
+              ></textarea>
+              <span class="char-counter" id="charCounter"
+                >0 / 200 characters</span
+              >
+            </div>
+          </fieldset>
+
+          <div style="display: flex; gap: 10px; margin-top: 15px">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Submit Request
+            </button>
+            <button
+              type="reset"
+              id="resetFormBtn"
+              class="btn-secondary"
+              style="flex: 1"
+            >
+              Reset Form
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Summary (Populated via textContent) -->
+        <div id="confirmationBox" style="display: none">
+          <h3 style="color: #166534; margin-bottom: 10px">
+            Registration Request Confirmed!
+          </h3>
+          <p id="confirmDetails" style="font-size: 14px; line-height: 1.8"></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

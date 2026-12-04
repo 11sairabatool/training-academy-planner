@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Course Planner - TechPulse</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="data.js"></script>
+    <script src="planner.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">TechPulse Training Academy</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="planner.html" class="active">Interactive Planner</a>
+        <a href="registration.html">Request Form</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>Step 1: Explore & Filter Courses</h2>
+      <div class="card-box">
+        <div class="controls-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by course title..."
+          />
+          <select id="categoryFilter">
+            <option value="ALL">All Categories</option>
+            <option value="Development">Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Cyber Security">Cyber Security</option>
+          </select>
+          <button id="resetFilterBtn" class="btn-secondary">
+            Reset Filters
+          </button>
+        </div>
+
+        <div
+          id="noResultsMsg"
+          style="
+            display: none;
+            color: #dc2626;
+            padding: 20px;
+            font-weight: bold;
+            text-align: center;
+          "
+        >
+          No courses found matching your criteria.
+        </div>
+
+        <div class="catalogue-grid" id="catalogueGrid">
+          <!-- Rendered dynamically by planner.js -->
+        </div>
+      </div>
+
+      <h2>Step 2: Selected Training Plan</h2>
+      <div class="card-box">
+        <div style="overflow-x: auto">
+          <table id="planTable">
+            <thead>
+              <tr>
+                <th>Course Title</th>
+                <th>Category</th>
+                <th>Unit Fee</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="planTableBody">
+              <!-- Selected items injected by planner.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <button id="clearPlanBtn" class="btn-danger" style="margin-top: 10px">
+          Clear Entire Plan
+        </button>
+
+        <!-- Quotation Box -->
+        <div class="quotation-box">
+          <h3>Calculated Quotation</h3>
+          <p>
+            <span>Distinct Selected Courses:</span>
+            <span id="distinctCount">0</span>
+          </p>
+          <p>
+            <span>Base Subtotal:</span> <span id="subtotalVal">PKR 0.00</span>
+          </p>
+          <p>
+            <span>Multi-Course Discount (8%):</span>
+            <span id="discountVal">PKR 0.00</span>
+          </p>
+          <p>
+            <span>Service & Processing Charge:</span>
+            <span id="serviceVal">PKR 0.00</span>
+          </p>
+          <p class="total-line">
+            <span>Final Total Amount:</span>
+            <span id="finalTotalVal">PKR 0.00</span>
+          </p>
+          <p
+            id="additionalRuleNote"
+            style="
+              font-size: 13px;
+              color: #166534;
+              font-weight: bold;
+              display: none;
+            "
+          >
+            Bonus Applied: Subtotal exceeds PKR 15,000! Service charge of PKR
+            240 is 100% WAIVED.
+          </p>
+        </div>
+      </div>
+
+      <h2>Step 3: Budget Verification</h2>
+      <div class="card-box">
+        <p style="margin-bottom: 10px">
+          Enter your approved training budget to compare with the calculated
+          quotation:
+        </p>
+        <div style="display: flex; gap: 10px; max-width: 400px">
+          <input
+            type="number"
+            id="budgetInput"
+            placeholder="Enter budget (PKR)"
+            style="
+              flex: 1;
+              padding: 9px;
+              border: 1px solid #cbd5e1;
+              border-radius: 6px;
+            "
+          />
+          <button id="checkBudgetBtn" class="btn-primary">Verify Budget</button>
+        </div>
+        <div
+          id="budgetResult"
+          style="display: none"
+          class="budget-status"
+        ></div>
+      </div>
+    </div>
+  </body>
+</html>
